@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="new server">
+
+    <!-- Enable features -->
+    <featureManager>
+        <feature>jaxrs-2.1</feature>
+        <feature>jsp-2.3</feature>
+        <feature>appSecurity-2.0</feature>
+        <feature>ldapRegistry-3.0</feature>
+        <feature>jdbc-4.2</feature>
+        <feature>transportSecurity-1.0</feature>
+    </featureManager>
+
+    <ldapRegistry ldapType="IBM Tivoli Directory Server" host="bluepages.ibm.com" port="389"
+        baseDN="o=ibm.com" realm="BluePages">
+        <idsFilters userFilter="(&amp;(emailAddress=%v)(objectclass=person))"
+            groupFilter="(&amp;(cn=%v)(|(objectclass=groupOfNames)(objectclass=groupOfUniqueNames)(objectclass=groupOfURLs)))" />
+    </ldapRegistry>
+    <ltpa expiration="24h" />
+
+    <webApplication contextRoot="${app.context.root}" id="ifix" location="WCSP.war" name="ifix">
+    </webApplication>
+    <webContainer deferServletLoad="false" />
+
+    <cors domain="/ifix/"
+        allowedOrigins="*"
+        allowedMethods="POST,GET,OPTIONS"
+        allowCredentials="true"
+        exposeHeaders=""
+        allowedHeaders="*"
+    />
+
+    <!-- To access this server from a remote client add a host attribute to the following element,
+    e.g. host="*" -->
+    <httpEndpoint id="defaultHttpEndpoint"
+        httpPort="${http.port}"
+        httpsPort="${https.port}"
+        host="*">
+    </httpEndpoint>
+    <logging messageFormat="JSON" />
+
+    <!-- Automatically expand WAR files and EAR files -->
+    <!-- <applicationManager autoExpand="true"/> -->
+
+    <!-- Default SSL configuration enables trust for default certificates from the Java runtime -->
+    <ssl id="defaultSSLConfig" trustDefaultCerts="true" />
+    <keyStore id="defaultKeyStore" location="key.jks" password="your keystore pw" type="JKS" />
+</server>
