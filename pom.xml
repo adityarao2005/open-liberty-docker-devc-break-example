@@ -61,6 +61,11 @@
                 <groupId>io.openliberty.tools</groupId>
                 <artifactId>liberty-maven-plugin</artifactId>
                 <version>3.11.4</version>
+                <configuration>
+                    <containerRunOpts>-p ${liberty.var.http.port}:${liberty.var.http.port} -p
+                        ${liberty.var.https.port}:${liberty.var.https.port}</containerRunOpts>
+                    <skipDefaultPorts>true</skipDefaultPorts>
+                </configuration>
             </plugin>
             <!-- Plugin to run functional tests -->
             <plugin>
